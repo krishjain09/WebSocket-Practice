@@ -8,22 +8,36 @@
         :root{
             color-scheme: light dark;
         }
+        #log{
+            white-space: pre-wrap;
+        }
     </style>
 </head>
 <body>
     <header>
         <strong>SOCKET.IO LOG WATCH: <span id="status">Connecting</span></strong>
     </header>
+    <div id="log"></div>
     <script src="/socket.io/socket.io.js"></script>
     <script>
         let statusE = document.getElementById("status");
+        let logE = document.getElementById("log");
         const socket= io();
         socket.on("connect",()=>{
             statusE.innerText = "Live";
         });
         socket.on("disconnect",()=>{
             statusE.innerText = "Disconnected";
+        });
+
+        function appendMsg(text){
+            logE.textContent += (logE.length ? "\n" : "") + text;
+        }
+
+        socket.on("log",(msg)=>{
+            appendMsg(msg);
         })
+
     </script>
 </body>
 </html>
